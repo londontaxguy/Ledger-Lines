@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Ledger Lines Bookkeeping | Tampa Bay, FL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1a4d7a;
+            --accent-blue: #2e7db5;
+            --dark-navy: #0f2942;
+            --light-gray: #f8f9fa;
+            --medium-gray: #6c757d;
+            --white: #ffffff;
+            --border-gray: #e0e4e8;
+            --success-green: #28a745;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 1.5rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .nav-links .active {
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .cta-button {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 0.75rem 1.75rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26, 77, 122, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-navy) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            padding: 6rem 5% 8rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        /* Mission Section */
+        .mission-section {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+
+        .mission-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .mission-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-navy);
+        }
+
+        .mission-content h2 em {
+            font-style: italic;
+            color: var(--accent-blue);
+        }
+
+        .mission-content p {
+            color: var(--medium-gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .mission-image {
+            background: var(--light-gray);
+            border-radius: 12px;
+            padding: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            font-size: 8rem;
+        }
+
+        /* Values Section */
+        .values-section {
+            padding: 6rem 5%;
+            background: var(--light-gray);
+        }
+
+        .values-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .values-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 5rem;
+        }
+
+        .values-intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark-navy);
+        }
+
+        .values-intro h2 em {
+            font-style: italic;
+            color: var(--accent-blue);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+        }
+
+        .value-card {
+            background: var(--white);
+            padding: 3rem 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+        }
+
+        .value-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .value-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--dark-navy);
+        }
+
+        .value-card p {
+            color: var(--medium-gray);
+            line-height: 1.8;
+        }
+
+        /* Story Section */
+        .story-section {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+
+        .story-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .story-container h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--dark-navy);
+        }
+
+        .story-container h2 em {
+            font-style: italic;
+            color: var(--accent-blue);
+        }
+
+        .story-content {
+            color: var(--medium-gray);
+            line-height: 1.9;
+            font-size: 1.1rem;
+        }
+
+        .story-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 6rem 5%;
+            background: var(--light-gray);
+        }
+
+        .team-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .team-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 5rem;
+        }
+
+        .team-intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark-navy);
+        }
+
+        .team-intro h2 em {
+            font-style: italic;
+            color: var(--accent-blue);
+        }
+
+        .team-intro p {
+            font-size: 1.15rem;
+            color: var(--medium-gray);
+            line-height: 1.8;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .team-member {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+        }
+
+        .member-photo {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            color: var(--white);
+        }
+
+        .member-info {
+            padding: 2rem;
+        }
+
+        .member-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-navy);
+        }
+
+        .member-title {
+            color: var(--accent-blue);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .member-bio {
+            color: var(--medium-gray);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            color: var(--white);
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 5%;
+            background: var(--white);
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-navy);
+        }
+
+        .cta-section p {
+            font-size: 1.15rem;
+            color: var(--medium-gray);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .primary-cta {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .primary-cta:hover {
+            background: var(--accent-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(26, 77, 122, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-navy);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .footer-address {
+            line-height: 1.8;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        .footer-contact {
+            opacity: 0.8;
+        }
+
+        .footer-contact a {
+            color: var(--white);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-contact a:hover {
+            opacity: 1;
+        }
+
+        .footer-section h4 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .mission-container {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 4rem 5% 5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .mission-container {
+                gap: 3rem;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .mission-content h2,
+            .values-intro h2,
+            .team-intro h2,
+            .story-container h2 {
+                font-size: 2rem;
+            }
+
+            .cta-section h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Ledger Lines Bookkeeping</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="#" class="cta-button">Secure Portal</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Your Partner for <em>Financial Excellence</em></h1>
+            <p>Dedicated bookkeeping and tax professionals serving Florida and Texas businesses with expertise, integrity, and a commitment to your success.</p>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+        <div class="mission-container">
+            <div class="mission-content">
+                <h2>Our <em>Mission</em></h2>
+                <p>At Ledger Lines Bookkeeping, we believe every business deserves access to expert financial guidance—not just large corporations with in-house accounting departments.</p>
+                <p>We provide dedicated, cloud-based bookkeeping and tax services tailored to the unique needs of small and medium-sized businesses in Florida and Texas. Our mission is to take the complexity out of financial management so you can focus on what you do best: growing your business.</p>
+                <p>Leveraging modern technology, deep industry expertise, and a genuine commitment to our clients' success, we deliver accurate, timely, and strategic financial insights that help businesses thrive in competitive markets.</p>
+            </div>
+            <div class="mission-image">
+                📊
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="values-container">
+            <div class="values-intro">
+                <h2>Our <em>Core Values</em></h2>
+                <p>These principles guide everything we do—from how we serve our clients to how we build our team.</p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <span class="value-icon">🎯</span>
+                    <h3>Precision & Accuracy</h3>
+                    <p>We believe your financial records should be impeccable. Every transaction, every reconciliation, every report is handled with meticulous attention to detail.</p>
+                </div>
+
+                <div class="value-card">
+                    <span class="value-icon">🤝</span>
+                    <h3>Trusted Partnership</h3>
+                    <p>We're not just service providers—we're partners in your success. Your wins are our wins, and we're invested in helping you achieve your financial goals.</p>
+                </div>
+
+                <div class="value-card">
+                    <span class="value-icon">💡</span>
+                    <h3>Proactive Guidance</h3>
+                    <p>We don't wait for problems to arise. We actively monitor your finances, identify opportunities, and provide strategic guidance to keep you ahead.</p>
+                </div>
+
+                <div class="value-card">
+                    <span class="value-icon">🔒</span>
+                    <h3>Integrity Always</h3>
+                    <p>Honesty, transparency, and ethical practice are non-negotiable. We handle your financial data with the highest level of confidentiality and professionalism.</p>
+                </div>
+
+                <div class="value-card">
+                    <span class="value-icon">📚</span>
+                    <h3>Continuous Learning</h3>
+                    <p>Tax laws change. Industries evolve. We stay current with the latest regulations, technologies, and best practices to serve you better.</p>
+                </div>
+
+                <div class="value-card">
+                    <span class="value-icon">⚡</span>
+                    <h3>Responsive Service</h3>
+                    <p>When you have a question or need support, we're here. Quick responses, clear communication, and dedicated attention to your needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story-section">
+        <div class="story-container">
+            <h2>Our <em>Story</em></h2>
+            <div class="story-content">
+                <p>Ledger Lines Bookkeeping was founded on a simple observation: small and medium-sized businesses in Florida and Texas were struggling to find affordable, expert accounting services that truly understood their industries and challenges.</p>
+
+                <p>Too many business owners were choosing between expensive local CPAs who couldn't scale with them, or offshore services that lacked the nuanced understanding of US tax law and local compliance requirements. Meanwhile, construction contractors needed job costing expertise, real estate investors required property-level tracking, and e-commerce sellers were drowning in multi-state sales tax complexity.</p>
+
+                <p>We saw an opportunity to build something different: a modern, cloud-based bookkeeping firm that combined deep industry expertise with cutting-edge technology. By focusing exclusively on Florida and Texas businesses—particularly in construction, real estate, hospitality, and professional services—we could develop specialized knowledge that generic accounting firms simply couldn't match.</p>
+
+                <p>Today, Ledger Lines serves dozens of businesses across Tampa Bay, Southwest Florida, and Texas markets. Our team includes certified professionals with decades of combined experience in construction accounting, real estate taxation, and business advisory services. We've helped contractors improve project profitability, real estate investors maximize depreciation strategies, and retail businesses navigate complex sales tax requirements.</p>
+
+                <p>What sets us apart isn't just our technical expertise—it's our genuine commitment to our clients' success. We celebrate when our clients land big contracts, expand to new locations, or achieve their financial goals. Because at Ledger Lines, your success is our success.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="team-container">
+            <div class="team-intro">
+                <h2>Meet Our <em>Team</em></h2>
+                <p>Experienced professionals dedicated to your financial success. Our team combines technical expertise with genuine care for every client we serve.</p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-photo">👨‍💼</div>
+                    <div class="member-info">
+                        <h3>Rob Lockie</h3>
+                        <div class="member-title">Founder & Principal Advisor</div>
+                        <p class="member-bio">With over 30 years of experience in accounting and taxation, Rob specializes in construction accounting and cross-border taxation. He founded Ledger Lines to bring sophisticated financial services to businesses across Florida and Texas.</p>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-photo">👩‍💼</div>
+                    <div class="member-info">
+                        <h3>Maggie Cruz</h3>
+                        <div class="member-title">Senior Bookkeeper</div>
+                        <p class="member-bio">Maggie brings over a decade of experience managing financial records for construction and real estate businesses. Her attention to detail and deep understanding of project-based accounting helps our clients maintain accurate, actionable financial data.</p>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-photo">👩‍💻</div>
+                    <div class="member-info">
+                        <h3>Chantel Youn</h3>
+                        <div class="member-title">Tax Specialist</div>
+                        <p class="member-bio">Chantel provides expert tax planning and preparation services with a focus on maximizing deductions for construction and service-based businesses. Her expertise in Florida and Texas tax law ensures our clients stay compliant while minimizing tax liability.</p>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-photo">👨‍💻</div>
+                    <div class="member-info">
+                        <h3>Michael Côté</h3>
+                        <div class="member-title">Strategic Partner</div>
+                        <p class="member-bio">Michael serves as Managing Partner at Côté and Associates, providing strategic oversight and advanced tax planning for complex client situations. His expertise in franchise accounting and business structures strengthens our service capabilities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number">30+</div>
+                <div class="stat-label">Years Combined Experience</div>
+            </div>
+
+            <div class="stat-item">
+                <div class="stat-number">100+</div>
+                <div class="stat-label">Businesses Served</div>
+            </div>
+
+            <div class="stat-item">
+                <div class="stat-number">$15M+</div>
+                <div class="stat-label">Client Revenue Managed</div>
+            </div>
+
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Client Retention Rate</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Work Together?</h2>
+            <p>Join the businesses that trust Ledger Lines for their bookkeeping and tax needs. Schedule a free consultation to learn how we can help you achieve your financial goals.</p>
+            <a href="contact.html" class="primary-cta">Schedule Free Consultation</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">Ledger Lines Bookkeeping</div>
+                <div class="footer-address">
+                    <strong>Tampa Office:</strong><br>
+                    Serving Tampa Bay and<br>
+                    Southwest Florida
+                </div>
+                <div class="footer-contact">
+                    <a href="mailto:info@ledgerlinesbookkeeping.com">info@ledgerlinesbookkeeping.com</a>
+                    <a href="tel:18005792184">1-800-579-2184</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="services.html">Bookkeeping</a></li>
+                    <li><a href="services.html">Tax Preparation</a></li>
+                    <li><a href="services.html">Payroll</a></li>
+                    <li><a href="services.html">Business Advisory</a></li>
+                    <li><a href="services.html">Tax Resolution</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Forms & Templates</a></li>
+                    <li><a href="#">Tax Calendar</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Ledger Lines Bookkeeping • Serving Tampa Bay & Southwest Florida
+        </div>
+    </footer>
+</body>
+</html>

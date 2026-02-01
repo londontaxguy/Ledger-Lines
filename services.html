@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Ledger Lines Bookkeeping | Tampa Bay, FL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1a4d7a;
+            --accent-blue: #2e7db5;
+            --dark-navy: #0f2942;
+            --light-gray: #f8f9fa;
+            --medium-gray: #6c757d;
+            --white: #ffffff;
+            --border-gray: #e0e4e8;
+            --success-green: #28a745;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 1.5rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .nav-links .active {
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .cta-button {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 0.75rem 1.75rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26, 77, 122, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-navy) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            padding: 6rem 5% 8rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero-button {
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .hero-cta {
+            background: var(--white);
+            color: var(--primary-blue);
+            padding: 1rem 2.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+
+        /* Services Grid Overview */
+        .services-overview {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+
+        .services-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 5rem;
+        }
+
+        .section-intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark-navy);
+        }
+
+        .section-intro h2 em {
+            font-style: italic;
+            color: var(--accent-blue);
+        }
+
+        .section-intro p {
+            font-size: 1.15rem;
+            color: var(--medium-gray);
+            line-height: 1.8;
+        }
+
+        /* Service Cards Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 6rem;
+        }
+
+        .service-card {
+            background: var(--light-gray);
+            border-radius: 12px;
+            padding: 3rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-blue);
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+        }
+
+        .service-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .service-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark-navy);
+        }
+
+        .service-card p {
+            color: var(--medium-gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features li {
+            color: var(--medium-gray);
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-green);
+            font-weight: 700;
+        }
+
+        .learn-more {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s ease;
+        }
+
+        .learn-more:hover {
+            gap: 1rem;
+        }
+
+        /* Detailed Services Section */
+        .detailed-services {
+            padding: 6rem 5%;
+            background: var(--light-gray);
+        }
+
+        .detailed-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-detail {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 4rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 3rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .service-detail:nth-child(1) { animation-delay: 0.1s; }
+        .service-detail:nth-child(2) { animation-delay: 0.2s; }
+        .service-detail:nth-child(3) { animation-delay: 0.3s; }
+        .service-detail:nth-child(4) { animation-delay: 0.4s; }
+        .service-detail:nth-child(5) { animation-delay: 0.5s; }
+
+        .detail-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--border-gray);
+            line-height: 1;
+        }
+
+        .detail-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-navy);
+        }
+
+        .detail-content > p {
+            color: var(--medium-gray);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .detail-subsection {
+            margin-bottom: 2rem;
+        }
+
+        .detail-subsection h4 {
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .detail-subsection ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .detail-subsection li {
+            color: var(--medium-gray);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .detail-subsection li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        /* Industries Highlight */
+        .industries-highlight {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .industries-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .industries-highlight h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .industries-highlight h2 em {
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .industries-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .industry-badge {
+            background: rgba(255,255,255,0.15);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .industry-badge:hover {
+            background: var(--white);
+            color: var(--primary-blue);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 5%;
+            background: var(--white);
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-navy);
+        }
+
+        .cta-section p {
+            font-size: 1.15rem;
+            color: var(--medium-gray);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .primary-cta {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .primary-cta:hover {
+            background: var(--accent-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(26, 77, 122, 0.3);
+        }
+
+        .secondary-cta {
+            background: transparent;
+            color: var(--primary-blue);
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--primary-blue);
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .secondary-cta:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-navy);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .footer-address {
+            line-height: 1.8;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        .footer-contact {
+            opacity: 0.8;
+        }
+
+        .footer-contact a {
+            color: var(--white);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-contact a:hover {
+            opacity: 1;
+        }
+
+        .footer-section h4 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .service-detail {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .detail-number {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 4rem 5% 5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-detail {
+                padding: 2.5rem;
+            }
+
+            .detail-content h3 {
+                font-size: 1.8rem;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-intro h2 {
+                font-size: 2rem;
+            }
+
+            .cta-section h2 {
+                font-size: 2.2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Ledger Lines Bookkeeping</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="#" class="cta-button">Secure Portal</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Services Tailored to <em>Simplify Your Finances</em></h1>
+            <p>Comprehensive bookkeeping, tax, and accounting solutions designed specifically for Florida and Texas businesses. From construction companies to small businesses, we handle the details so you can focus on growth.</p>
+            <div class="hero-button">
+                <a href="contact.html" class="hero-cta">Schedule Free Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid Overview -->
+    <section class="services-overview">
+        <div class="services-container">
+            <div class="section-intro">
+                <h2>What <em>We Offer</em></h2>
+                <p>Five core services designed to keep your business finances organized, compliant, and optimized for growth across Florida and Texas.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-number">01</div>
+                    <h3>Bookkeeping Services</h3>
+                    <p>Keep your financial records accurate, organized, and accessible with our cloud-based bookkeeping solutions.</p>
+                    <ul class="service-features">
+                        <li>Daily transaction recording</li>
+                        <li>Bank reconciliation</li>
+                        <li>Financial statement preparation</li>
+                        <li>Job costing for construction</li>
+                        <li>Sales tax compliance (FL/TX)</li>
+                    </ul>
+                    <a href="#service-01" class="learn-more">Learn more →</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-number">02</div>
+                    <h3>Tax Preparation</h3>
+                    <p>Maximize your deductions and ensure compliance in no-income-tax states like Florida and Texas.</p>
+                    <ul class="service-features">
+                        <li>Personal tax returns</li>
+                        <li>Business tax filings</li>
+                        <li>Multi-state compliance</li>
+                        <li>Construction-specific deductions</li>
+                        <li>Strategic tax planning</li>
+                    </ul>
+                    <a href="#service-02" class="learn-more">Learn more →</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-number">03</div>
+                    <h3>Payroll Services</h3>
+                    <p>Streamline payroll processing with accurate calculations, timely payments, and full compliance.</p>
+                    <ul class="service-features">
+                        <li>Automated payroll processing</li>
+                        <li>Tax withholding & remittance</li>
+                        <li>Certified payroll (construction)</li>
+                        <li>Direct deposit setup</li>
+                        <li>Year-end W-2/1099 processing</li>
+                    </ul>
+                    <a href="#service-03" class="learn-more">Learn more →</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-number">04</div>
+                    <h3>Business Advisory</h3>
+                    <p>Strategic guidance for growth, profitability, and expansion across Florida and Texas markets.</p>
+                    <ul class="service-features">
+                        <li>Financial forecasting</li>
+                        <li>Cash flow management</li>
+                        <li>Business structure optimization</li>
+                        <li>Market expansion strategies</li>
+                        <li>Performance benchmarking</li>
+                    </ul>
+                    <a href="#service-04" class="learn-more">Learn more →</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-number">05</div>
+                    <h3>Tax Resolution</h3>
+                    <p>Resolve tax issues, audits, and unfiled returns with expert representation and strategic solutions.</p>
+                    <ul class="service-features">
+                        <li>IRS audit representation</li>
+                        <li>Back tax filing</li>
+                        <li>Payment plan negotiation</li>
+                        <li>Penalty abatement</li>
+                        <li>Offer in compromise assistance</li>
+                    </ul>
+                    <a href="#service-05" class="learn-more">Learn more →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Services -->
+    <section class="detailed-services">
+        <div class="detailed-container">
+            <div class="service-detail" id="service-01">
+                <div class="detail-number">01</div>
+                <div class="detail-content">
+                    <h3>Bookkeeping Services</h3>
+                    <p>Track income, expenses, and prepare comprehensive financial statements. Our cloud-based solutions are ideal for FL/TX small and medium-sized businesses with sales tax needs, providing real-time access to your financial data from anywhere.</p>
+                    
+                    <div class="detail-subsection">
+                        <h4>Core Bookkeeping Services</h4>
+                        <ul>
+                            <li>Daily transaction categorization and recording</li>
+                            <li>Bank and credit card reconciliation</li>
+                            <li>Accounts payable and receivable management</li>
+                            <li>Monthly, quarterly, and annual financial statements</li>
+                            <li>General ledger maintenance and review</li>
+                            <li>Cash flow tracking and analysis</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Construction-Specific Services</h4>
+                        <ul>
+                            <li>Project-based job costing and tracking</li>
+                            <li>Progress billing and retention management</li>
+                            <li>Work-in-progress (WIP) reporting</li>
+                            <li>Subcontractor payment tracking</li>
+                            <li>Equipment and asset tracking</li>
+                            <li>Prevailing wage compliance</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>State-Specific Compliance</h4>
+                        <ul>
+                            <li>Florida sales tax tracking and remittance</li>
+                            <li>Texas franchise tax preparation support</li>
+                            <li>Multi-jurisdiction sales tax compliance</li>
+                            <li>Audit-ready documentation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-detail" id="service-02">
+                <div class="detail-number">02</div>
+                <div class="detail-content">
+                    <h3>Tax Preparation & Planning</h3>
+                    <p>Maximize deductions and ensure compliance in no-income-tax states like Florida and Texas. Our tax professionals specialize in identifying every legitimate deduction while keeping you fully compliant with federal and state requirements.</p>
+                    
+                    <div class="detail-subsection">
+                        <h4>Personal Tax Services</h4>
+                        <ul>
+                            <li>Individual tax return preparation (Form 1040)</li>
+                            <li>Self-employment tax optimization</li>
+                            <li>Rental property income reporting</li>
+                            <li>Investment income and capital gains</li>
+                            <li>Estate and trust tax returns</li>
+                            <li>Multi-state tax filing coordination</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Business Tax Services</h4>
+                        <ul>
+                            <li>Corporate tax returns (Form 1120, 1120S)</li>
+                            <li>Partnership returns (Form 1065)</li>
+                            <li>LLC tax structure optimization</li>
+                            <li>Quarterly estimated tax calculations</li>
+                            <li>Business expense maximization</li>
+                            <li>R&D and industry-specific credits</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Construction Industry Tax Expertise</h4>
+                        <ul>
+                            <li>Section 179 equipment deductions</li>
+                            <li>Bonus depreciation strategies</li>
+                            <li>Vehicle and heavy equipment write-offs</li>
+                            <li>Completed contract vs. percentage completion</li>
+                            <li>Materials and inventory optimization</li>
+                            <li>Home office deductions for field offices</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-detail" id="service-03">
+                <div class="detail-number">03</div>
+                <div class="detail-content">
+                    <h3>Payroll Processing Services</h3>
+                    <p>Handle deductions, filings, and remittances to stay compliant with federal and state regulations. We ensure your employees are paid accurately and on time, every time—with zero stress for you.</p>
+                    
+                    <div class="detail-subsection">
+                        <h4>Payroll Administration</h4>
+                        <ul>
+                            <li>Bi-weekly, semi-monthly, or weekly processing</li>
+                            <li>Direct deposit and check printing options</li>
+                            <li>Hourly, salary, and commission calculations</li>
+                            <li>Overtime and holiday pay tracking</li>
+                            <li>PTO and sick leave accrual management</li>
+                            <li>Multi-location payroll coordination</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Tax Compliance & Reporting</h4>
+                        <ul>
+                            <li>Federal tax withholding (income, FICA, Medicare)</li>
+                            <li>State unemployment tax (SUTA) filing</li>
+                            <li>Quarterly Form 941 preparation and filing</li>
+                            <li>Annual Form W-2 and W-3 processing</li>
+                            <li>Form 1099 preparation for contractors</li>
+                            <li>New hire reporting to state agencies</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Construction Payroll Specialization</h4>
+                        <ul>
+                            <li>Certified payroll for government contracts</li>
+                            <li>Davis-Bacon prevailing wage compliance</li>
+                            <li>Union payroll and fringe benefit reporting</li>
+                            <li>Multi-state worker tracking</li>
+                            <li>Workers' compensation classification</li>
+                            <li>Apprenticeship ratio compliance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-detail" id="service-04">
+                <div class="detail-number">04</div>
+                <div class="detail-content">
+                    <h3>Business Planning & Advisory</h3>
+                    <p>Guidance on growth, investments, and FL/TX-specific strategies. We help you make data-driven decisions about expansion, profitability improvements, and long-term business strategy.</p>
+                    
+                    <div class="detail-subsection">
+                        <h4>Financial Strategy & Planning</h4>
+                        <ul>
+                            <li>Annual budgeting and forecasting</li>
+                            <li>Cash flow projections and management</li>
+                            <li>Working capital optimization</li>
+                            <li>Break-even and profitability analysis</li>
+                            <li>Scenario modeling for major decisions</li>
+                            <li>KPI development and tracking</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Growth & Expansion Support</h4>
+                        <ul>
+                            <li>Market expansion feasibility studies</li>
+                            <li>New location financial modeling</li>
+                            <li>Equipment acquisition ROI analysis</li>
+                            <li>Loan packaging and bank presentation</li>
+                            <li>Business valuation services</li>
+                            <li>Succession planning strategies</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Industry-Specific Advisory</h4>
+                        <ul>
+                            <li>Construction project profitability analysis</li>
+                            <li>Bid pricing and margin optimization</li>
+                            <li>Equipment vs. rental cost analysis</li>
+                            <li>Subcontractor vs. employee evaluation</li>
+                            <li>Bonding capacity improvement</li>
+                            <li>Industry benchmarking and best practices</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-detail" id="service-05">
+                <div class="detail-number">05</div>
+                <div class="detail-content">
+                    <h3>Tax Resolution & Representation</h3>
+                    <p>Resolve audits, tax debts, and unfiled returns with expert representation. When you're facing IRS or state tax problems, we stand between you and the taxing authorities to find the best resolution.</p>
+                    
+                    <div class="detail-subsection">
+                        <h4>IRS & State Representation</h4>
+                        <ul>
+                            <li>Full audit representation and defense</li>
+                            <li>Correspondence audit response</li>
+                            <li>Field audit preparation and attendance</li>
+                            <li>Appeals process representation</li>
+                            <li>Collection Due Process hearings</li>
+                            <li>Innocent spouse relief applications</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Tax Debt Resolution</h4>
+                        <ul>
+                            <li>Installment agreement negotiation</li>
+                            <li>Offer in Compromise (OIC) submission</li>
+                            <li>Currently Not Collectible (CNC) status</li>
+                            <li>Penalty and interest abatement</li>
+                            <li>Lien and levy release assistance</li>
+                            <li>Wage garnishment release</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Back Tax Filing & Compliance</h4>
+                        <ul>
+                            <li>Preparation of unfiled prior year returns</li>
+                            <li>Amended return filing and strategy</li>
+                            <li>Delinquent payroll tax resolution</li>
+                            <li>Trust fund recovery penalty defense</li>
+                            <li>Foreign account compliance (FBAR, FATCA)</li>
+                            <li>Voluntary disclosure programs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries Highlight -->
+    <section class="industries-highlight">
+        <div class="industries-content">
+            <h2>Industries <em>We Proudly Serve</em></h2>
+            <p>Specialized expertise across key sectors in Florida and Texas</p>
+            <div class="industries-tags">
+                <div class="industry-badge">Construction & General Contractors</div>
+                <div class="industry-badge">Specialty Trade Contractors</div>
+                <div class="industry-badge">Real Estate & Property Management</div>
+                <div class="industry-badge">Restaurants & Hospitality</div>
+                <div class="industry-badge">Professional Services</div>
+                <div class="industry-badge">Healthcare Providers</div>
+                <div class="industry-badge">Retail & E-Commerce</div>
+                <div class="industry-badge">Home Services</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Simplify Your Business Finances?</h2>
+            <p>Let's discuss how our tailored services can help you save time, reduce stress, and optimize your financial operations. Schedule a free consultation to discover the Ledger Lines difference.</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="primary-cta">Schedule Free Consultation</a>
+                <a href="pricing.html" class="secondary-cta">View Pricing Plans</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">Ledger Lines Bookkeeping</div>
+                <div class="footer-address">
+                    <strong>Tampa Office:</strong><br>
+                    Serving Tampa Bay and<br>
+                    Southwest Florida
+                </div>
+                <div class="footer-contact">
+                    <a href="mailto:info@ledgerlinesbookkeeping.com">info@ledgerlinesbookkeeping.com</a>
+                    <a href="tel:18005792184">1-800-579-2184</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#service-01">Bookkeeping</a></li>
+                    <li><a href="#service-02">Tax Preparation</a></li>
+                    <li><a href="#service-03">Payroll</a></li>
+                    <li><a href="#service-04">Business Advisory</a></li>
+                    <li><a href="#service-05">Tax Resolution</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Forms & Templates</a></li>
+                    <li><a href="#">Tax Calendar</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Ledger Lines Bookkeeping • Serving Tampa Bay & Southwest Florida
+        </div>
+    </footer>
+</body>
+</html>

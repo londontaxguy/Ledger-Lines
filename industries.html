@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industries We Serve | Ledger Lines Bookkeeping | Tampa Bay, FL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1a4d7a;
+            --accent-blue: #2e7db5;
+            --dark-navy: #0f2942;
+            --light-gray: #f8f9fa;
+            --medium-gray: #6c757d;
+            --white: #ffffff;
+            --border-gray: #e0e4e8;
+            --success-green: #28a745;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 1.5rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .cta-button {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 0.75rem 1.75rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26, 77, 122, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-navy) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            padding: 6rem 5% 8rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        /* Industries Overview */
+        .industries-overview {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+
+        .industries-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 5rem;
+        }
+
+        .section-intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark-navy);
+        }
+
+        .section-intro h2 em {
+            font-style: italic;
+            color: var(--accent-blue);
+        }
+
+        .section-intro p {
+            font-size: 1.15rem;
+            color: var(--medium-gray);
+            line-height: 1.8;
+        }
+
+        /* Industry Cards */
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .industry-card {
+            background: var(--light-gray);
+            border-radius: 12px;
+            padding: 3rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .industry-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent-blue);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .industry-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+        }
+
+        .industry-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .industry-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .industry-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark-navy);
+        }
+
+        .industry-card p {
+            color: var(--medium-gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .industry-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .industry-features li {
+            color: var(--medium-gray);
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .industry-features li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        .learn-more {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s ease;
+        }
+
+        .learn-more:hover {
+            gap: 1rem;
+        }
+
+        /* Detailed Industry Sections */
+        .detailed-industries {
+            padding: 6rem 5%;
+            background: var(--light-gray);
+        }
+
+        .detailed-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .industry-detail {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 4rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .industry-detail:nth-child(1) { animation-delay: 0.1s; }
+        .industry-detail:nth-child(2) { animation-delay: 0.2s; }
+        .industry-detail:nth-child(3) { animation-delay: 0.3s; }
+        .industry-detail:nth-child(4) { animation-delay: 0.4s; }
+        .industry-detail:nth-child(5) { animation-delay: 0.5s; }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .detail-icon {
+            font-size: 4rem;
+        }
+
+        .detail-title h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--dark-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-title p {
+            color: var(--medium-gray);
+            font-size: 1.05rem;
+        }
+
+        .detail-content > p {
+            color: var(--medium-gray);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .detail-subsection {
+            margin-bottom: 2rem;
+        }
+
+        .detail-subsection h4 {
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .detail-subsection ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .detail-subsection li {
+            color: var(--medium-gray);
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .detail-subsection li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-green);
+            font-weight: 700;
+        }
+
+        /* Why Choose Section */
+        .why-choose {
+            background: var(--white);
+            padding: 5rem 5%;
+        }
+
+        .why-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .why-container h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--dark-navy);
+        }
+
+        .why-container h2 em {
+            font-style: italic;
+            color: var(--accent-blue);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+        }
+
+        .why-item {
+            text-align: center;
+        }
+
+        .why-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            opacity: 0.3;
+            margin-bottom: 1rem;
+        }
+
+        .why-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-navy);
+        }
+
+        .why-item p {
+            color: var(--medium-gray);
+            line-height: 1.8;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            color: var(--white);
+            padding: 6rem 5%;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .cta-section p {
+            font-size: 1.15rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+
+        .cta-white-button {
+            background: var(--white);
+            color: var(--primary-blue);
+            padding: 1rem 2.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .cta-white-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-navy);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .footer-address {
+            line-height: 1.8;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        .footer-contact {
+            opacity: 0.8;
+        }
+
+        .footer-contact a {
+            color: var(--white);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-contact a:hover {
+            opacity: 1;
+        }
+
+        .footer-section h4 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .industries-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 4rem 5% 5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .industry-card {
+                padding: 2rem;
+            }
+
+            .industry-detail {
+                padding: 2.5rem;
+            }
+
+            .detail-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-intro h2 {
+                font-size: 2rem;
+            }
+
+            .cta-section h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Ledger Lines Bookkeeping</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="#" class="cta-button">Secure Portal</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Industries <em>We Specialize In</em></h1>
+            <p>Deep expertise across key sectors in Florida and Texas. We understand your industry's unique challenges and provide tailored bookkeeping and tax solutions that drive results.</p>
+        </div>
+    </section>
+
+    <!-- Industries Overview -->
+    <section class="industries-overview">
+        <div class="industries-container">
+            <div class="section-intro">
+                <h2>Specialized Expertise for <em>Your Industry</em></h2>
+                <p>We don't just offer generic bookkeeping—we bring industry-specific knowledge that helps you navigate unique compliance requirements, maximize deductions, and optimize financial operations.</p>
+            </div>
+
+            <div class="industries-grid">
+                <div class="industry-card">
+                    <span class="industry-icon">🏗️</span>
+                    <h3>Construction & Trades</h3>
+                    <p>Comprehensive accounting solutions for general contractors, specialty contractors, and construction businesses.</p>
+                    <ul class="industry-features">
+                        <li>Job costing & project tracking</li>
+                        <li>Progress billing & retention</li>
+                        <li>Certified payroll & prevailing wage</li>
+                        <li>Equipment depreciation strategies</li>
+                    </ul>
+                    <a href="#construction" class="learn-more">Learn more →</a>
+                </div>
+
+                <div class="industry-card">
+                    <span class="industry-icon">🏢</span>
+                    <h3>Real Estate & Property Management</h3>
+                    <p>Financial management for investors, property managers, and real estate professionals.</p>
+                    <ul class="industry-features">
+                        <li>Property-level accounting</li>
+                        <li>Rental income & expense tracking</li>
+                        <li>1031 exchange support</li>
+                        <li>Multi-property consolidation</li>
+                    </ul>
+                    <a href="#real-estate" class="learn-more">Learn more →</a>
+                </div>
+
+                <div class="industry-card">
+                    <span class="industry-icon">🍽️</span>
+                    <h3>Restaurants & Hospitality</h3>
+                    <p>Specialized services for restaurants, hotels, and hospitality businesses in Tampa Bay and beyond.</p>
+                    <ul class="industry-features">
+                        <li>Seasonal cash flow management</li>
+                        <li>Inventory & cost of goods tracking</li>
+                        <li>Tip reporting & compliance</li>
+                        <li>Multi-location coordination</li>
+                    </ul>
+                    <a href="#hospitality" class="learn-more">Learn more →</a>
+                </div>
+
+                <div class="industry-card">
+                    <span class="industry-icon">⚕️</span>
+                    <h3>Healthcare Professionals</h3>
+                    <p>Accounting and tax services tailored for medical practices, dentists, and healthcare providers.</p>
+                    <ul class="industry-features">
+                        <li>Medical billing reconciliation</li>
+                        <li>Insurance payment tracking</li>
+                        <li>Practice expense optimization</li>
+                        <li>Retirement planning integration</li>
+                    </ul>
+                    <a href="#healthcare" class="learn-more">Learn more →</a>
+                </div>
+
+                <div class="industry-card">
+                    <span class="industry-icon">🛒</span>
+                    <h3>Retail & E-Commerce</h3>
+                    <p>Financial solutions for brick-and-mortar retailers and online sellers navigating FL/TX markets.</p>
+                    <ul class="industry-features">
+                        <li>Multi-channel sales tracking</li>
+                        <li>Sales tax compliance (FL/TX)</li>
+                        <li>Inventory management</li>
+                        <li>Marketplace reconciliation</li>
+                    </ul>
+                    <a href="#retail" class="learn-more">Learn more →</a>
+                </div>
+
+                <div class="industry-card">
+                    <span class="industry-icon">💼</span>
+                    <h3>Professional Services</h3>
+                    <p>Bookkeeping and tax support for consultants, lawyers, architects, and professional firms.</p>
+                    <ul class="industry-features">
+                        <li>Project-based billing tracking</li>
+                        <li>Time & expense management</li>
+                        <li>Partner/shareholder distributions</li>
+                        <li>Trust account compliance</li>
+                    </ul>
+                    <a href="#professional" class="learn-more">Learn more →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Industry Sections -->
+    <section class="detailed-industries">
+        <div class="detailed-container">
+            <div class="industry-detail" id="construction">
+                <div class="detail-header">
+                    <span class="detail-icon">🏗️</span>
+                    <div class="detail-title">
+                        <h3>Construction & Trades</h3>
+                        <p>Accounting solutions built for builders, contractors, and construction professionals</p>
+                    </div>
+                </div>
+                <div class="detail-content">
+                    <p>The construction industry demands specialized accounting expertise. From job costing to prevailing wage compliance, we understand the unique financial challenges contractors face in Florida and Texas markets. Our team provides the construction-specific services you need to track profitability, manage cash flow, and stay compliant with complex regulations.</p>
+                    
+                    <div class="detail-subsection">
+                        <h4>Construction Bookkeeping Services</h4>
+                        <ul>
+                            <li>Project-based job costing and profitability analysis</li>
+                            <li>Progress billing and AIA billing formats</li>
+                            <li>Retention tracking and recovery</li>
+                            <li>Work-in-progress (WIP) schedules and reporting</li>
+                            <li>Subcontractor payment management and compliance</li>
+                            <li>Equipment and tool tracking systems</li>
+                            <li>Change order documentation and tracking</li>
+                            <li>Lien waiver and release management</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Construction Tax Expertise</h4>
+                        <ul>
+                            <li>Section 179 and bonus depreciation for equipment</li>
+                            <li>Percentage-of-completion vs. completed contract methods</li>
+                            <li>Materials and inventory tax optimization</li>
+                            <li>Vehicle and heavy equipment deductions</li>
+                            <li>Home office deductions for field offices</li>
+                            <li>Multi-state tax compliance for projects</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Compliance & Payroll</h4>
+                        <ul>
+                            <li>Certified payroll for government contracts</li>
+                            <li>Davis-Bacon and prevailing wage compliance</li>
+                            <li>Union payroll and fringe benefit reporting</li>
+                            <li>Workers' compensation classification and audits</li>
+                            <li>Multi-state worker tracking and taxation</li>
+                            <li>Apprenticeship ratio monitoring</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="industry-detail" id="real-estate">
+                <div class="detail-header">
+                    <span class="detail-icon">🏢</span>
+                    <div class="detail-title">
+                        <h3>Real Estate & Property Management</h3>
+                        <p>Financial management for property owners, investors, and management companies</p>
+                    </div>
+                </div>
+                <div class="detail-content">
+                    <p>Real estate investing and property management require meticulous financial tracking and strategic tax planning. Whether you're managing single-family rentals, commercial properties, or a diversified portfolio across Florida and Texas, we provide the specialized accounting services you need to maximize returns and minimize tax liability.</p>
+                    
+                    <div class="detail-subsection">
+                        <h4>Property Accounting Services</h4>
+                        <ul>
+                            <li>Property-level income and expense tracking</li>
+                            <li>Rent collection and tenant ledger management</li>
+                            <li>Security deposit tracking and compliance</li>
+                            <li>Property maintenance and repair allocation</li>
+                            <li>Capital improvement vs. repair classification</li>
+                            <li>Multi-property portfolio consolidation</li>
+                            <li>Owner distribution and draw management</li>
+                            <li>Property performance benchmarking</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Real Estate Tax Strategies</h4>
+                        <ul>
+                            <li>Depreciation optimization (residential/commercial)</li>
+                            <li>Cost segregation study coordination</li>
+                            <li>1031 like-kind exchange support</li>
+                            <li>Passive activity loss tracking</li>
+                            <li>Real estate professional status qualification</li>
+                            <li>Short-term rental tax strategies</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Investor Support</h4>
+                        <ul>
+                            <li>Cash flow analysis and projections</li>
+                            <li>Cap rate and ROI calculations</li>
+                            <li>Partnership and LLC accounting</li>
+                            <li>K-1 preparation and distribution</li>
+                            <li>Property acquisition financial modeling</li>
+                            <li>Exit strategy tax planning</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="industry-detail" id="hospitality">
+                <div class="detail-header">
+                    <span class="detail-icon">🍽️</span>
+                    <div class="detail-title">
+                        <h3>Restaurants & Hospitality</h3>
+                        <p>Specialized accounting for restaurants, hotels, and tourism businesses</p>
+                    </div>
+                </div>
+                <div class="detail-content">
+                    <p>The hospitality industry operates with tight margins, seasonal fluctuations, and complex cash flow patterns. We understand the unique financial challenges of restaurants and hospitality businesses in Tampa Bay's competitive market—from managing inventory costs to tip reporting compliance and seasonal cash flow planning.</p>
+                    
+                    <div class="detail-subsection">
+                        <h4>Restaurant & Hospitality Accounting</h4>
+                        <ul>
+                            <li>Daily sales and cash reconciliation</li>
+                            <li>Cost of goods sold (COGS) tracking</li>
+                            <li>Recipe costing and menu pricing analysis</li>
+                            <li>Inventory management and waste tracking</li>
+                            <li>Labor cost percentage monitoring</li>
+                            <li>Multi-location consolidation</li>
+                            <li>Point-of-sale (POS) system integration</li>
+                            <li>Seasonal cash flow forecasting</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Compliance & Payroll</h4>
+                        <ul>
+                            <li>Tip reporting and allocation (FICA tip credit)</li>
+                            <li>Tipped employee minimum wage compliance</li>
+                            <li>Service charge vs. gratuity classification</li>
+                            <li>Florida/Texas alcohol license compliance</li>
+                            <li>Health and tourism tax reporting</li>
+                            <li>Workers' compensation for hospitality</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Financial Optimization</h4>
+                        <ul>
+                            <li>Prime cost analysis and reduction</li>
+                            <li>Vendor pricing and payment optimization</li>
+                            <li>Seasonal staffing cost management</li>
+                            <li>Revenue per available room (RevPAR) tracking</li>
+                            <li>Event and catering profitability analysis</li>
+                            <li>Break-even and pricing strategy support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="industry-detail" id="healthcare">
+                <div class="detail-header">
+                    <span class="detail-icon">⚕️</span>
+                    <div class="detail-title">
+                        <h3>Healthcare Professionals</h3>
+                        <p>Financial services for medical practices, dentists, and healthcare providers</p>
+                    </div>
+                </div>
+                <div class="detail-content">
+                    <p>Healthcare professionals face unique accounting challenges—from managing insurance reimbursements to navigating complex deduction rules for medical equipment and continuing education. We provide specialized accounting services that help medical practices, dental offices, and healthcare providers optimize their financial operations and maximize tax savings.</p>
+                    
+                    <div class="detail-subsection">
+                        <h4>Medical Practice Accounting</h4>
+                        <ul>
+                            <li>Medical billing and collections reconciliation</li>
+                            <li>Insurance payment tracking and adjustment</li>
+                            <li>Patient payment and balance management</li>
+                            <li>Medical supply and pharmaceutical inventory</li>
+                            <li>Equipment and technology depreciation</li>
+                            <li>Practice overhead analysis and benchmarking</li>
+                            <li>Provider compensation tracking</li>
+                            <li>Multi-provider practice allocation</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Healthcare Tax Strategies</h4>
+                        <ul>
+                            <li>Medical equipment Section 179 deductions</li>
+                            <li>Continuing education expense optimization</li>
+                            <li>Professional liability insurance deductions</li>
+                            <li>Medical office lease vs. purchase analysis</li>
+                            <li>Retirement plan contributions (401k, defined benefit)</li>
+                            <li>Self-employment tax reduction strategies</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Practice Management Support</h4>
+                        <ul>
+                            <li>Associate vs. independent contractor classification</li>
+                            <li>Partnership and buy-in financial structuring</li>
+                            <li>Practice valuation for transitions</li>
+                            <li>Credentialing and contract review support</li>
+                            <li>Cash flow management for seasonal practices</li>
+                            <li>Compliance with healthcare financial regulations</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="industry-detail" id="retail">
+                <div class="detail-header">
+                    <span class="detail-icon">🛒</span>
+                    <div class="detail-title">
+                        <h3>Retail & E-Commerce</h3>
+                        <p>Accounting solutions for online sellers and brick-and-mortar retailers</p>
+                    </div>
+                </div>
+                <div class="detail-content">
+                    <p>Retail and e-commerce businesses need precise inventory tracking, multi-channel sales reconciliation, and expert sales tax management. Whether you're selling on Amazon, Shopify, or running a physical storefront in Florida or Texas, we provide the specialized accounting services to help you navigate complex compliance requirements and optimize profitability.</p>
+                    
+                    <div class="detail-subsection">
+                        <h4>Retail Bookkeeping Services</h4>
+                        <ul>
+                            <li>Multi-channel sales tracking (Amazon, eBay, Shopify)</li>
+                            <li>Inventory management and COGS calculation</li>
+                            <li>Marketplace fee reconciliation</li>
+                            <li>Point-of-sale system integration</li>
+                            <li>Returns and refunds tracking</li>
+                            <li>Drop-shipping and FBA accounting</li>
+                            <li>Seasonal inventory and cash flow planning</li>
+                            <li>Vendor payment and discount optimization</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Sales Tax Compliance (FL/TX Focus)</h4>
+                        <ul>
+                            <li>Florida sales and use tax filing</li>
+                            <li>Texas sales tax and franchise tax compliance</li>
+                            <li>Economic nexus monitoring (multi-state)</li>
+                            <li>Marketplace facilitator tax requirements</li>
+                            <li>Resale certificate management</li>
+                            <li>Tax exemption documentation</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>E-Commerce Optimization</h4>
+                        <ul>
+                            <li>Product-level profitability analysis</li>
+                            <li>Advertising spend ROI tracking</li>
+                            <li>Shipping and fulfillment cost allocation</li>
+                            <li>Customer acquisition cost calculation</li>
+                            <li>Inventory turnover and reorder planning</li>
+                            <li>Platform and payment processor reconciliation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="industry-detail" id="professional">
+                <div class="detail-header">
+                    <span class="detail-icon">💼</span>
+                    <div class="detail-title">
+                        <h3>Professional Services</h3>
+                        <p>Financial management for consultants, lawyers, architects, and service firms</p>
+                    </div>
+                </div>
+                <div class="detail-content">
+                    <p>Professional service firms require specialized accounting that tracks billable hours, manages client retainers, and handles partner distributions. Whether you're a solo consultant or a multi-partner firm, we provide the financial expertise to support your practice's growth and profitability.</p>
+                    
+                    <div class="detail-subsection">
+                        <h4>Professional Services Accounting</h4>
+                        <ul>
+                            <li>Time and expense tracking integration</li>
+                            <li>Client billing and accounts receivable</li>
+                            <li>Retainer and trust account management</li>
+                            <li>Project-based profitability analysis</li>
+                            <li>Work-in-progress (WIP) reporting</li>
+                            <li>Realization rate tracking</li>
+                            <li>Partner draw and distribution management</li>
+                            <li>Multi-office consolidation</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Partnership & Firm Structure</h4>
+                        <ul>
+                            <li>Partner capital account tracking</li>
+                            <li>K-1 preparation and distribution</li>
+                            <li>Buy-in and buyout financial modeling</li>
+                            <li>Profit-sharing allocation methods</li>
+                            <li>Associate vs. partner compensation</li>
+                            <li>Succession planning support</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-subsection">
+                        <h4>Tax & Compliance</h4>
+                        <ul>
+                            <li>Professional liability insurance tracking</li>
+                            <li>Continuing education expense optimization</li>
+                            <li>Home office deductions for remote work</li>
+                            <li>Trust account compliance (legal/real estate)</li>
+                            <li>Self-employment tax planning</li>
+                            <li>Entity structure optimization (S-Corp, partnership)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Section -->
+    <section class="why-choose">
+        <div class="why-container">
+            <h2>Why Choose <em>Industry-Specific Expertise?</em></h2>
+            <div class="why-grid">
+                <div class="why-item">
+                    <div class="why-number">01</div>
+                    <h3>Deeper Understanding</h3>
+                    <p>We speak your industry's language and understand the nuances that generic accountants miss—from construction retention to medical billing cycles.</p>
+                </div>
+
+                <div class="why-item">
+                    <div class="why-number">02</div>
+                    <h3>Compliance Confidence</h3>
+                    <p>Industry-specific regulations are complex. We stay current on all compliance requirements so you avoid penalties and maintain good standing.</p>
+                </div>
+
+                <div class="why-item">
+                    <div class="why-number">03</div>
+                    <h3>Maximized Deductions</h3>
+                    <p>Industry-specific knowledge means we identify every legitimate deduction unique to your business—from equipment depreciation to specialized credits.</p>
+                </div>
+
+                <div class="why-item">
+                    <div class="why-number">04</div>
+                    <h3>Strategic Insights</h3>
+                    <p>We provide benchmarking and financial insights specific to your industry, helping you make informed decisions about pricing, growth, and profitability.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Work With Industry Experts?</h2>
+            <p>Let's discuss how our specialized knowledge can help your business thrive. Schedule a free consultation to learn more about our industry-specific services.</p>
+            <a href="contact.html" class="cta-white-button">Schedule Free Consultation</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">Ledger Lines Bookkeeping</div>
+                <div class="footer-address">
+                    <strong>Tampa Office:</strong><br>
+                    Serving Tampa Bay and<br>
+                    Southwest Florida
+                </div>
+                <div class="footer-contact">
+                    <a href="mailto:info@ledgerlinesbookkeeping.com">info@ledgerlinesbookkeeping.com</a>
+                    <a href="tel:18005792184">1-800-579-2184</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="services.html">Bookkeeping</a></li>
+                    <li><a href="services.html">Tax Preparation</a></li>
+                    <li><a href="services.html">Payroll</a></li>
+                    <li><a href="services.html">Business Advisory</a></li>
+                    <li><a href="services.html">Tax Resolution</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Forms & Templates</a></li>
+                    <li><a href="#">Tax Calendar</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Ledger Lines Bookkeeping • Serving Tampa Bay & Southwest Florida
+        </div>
+    </footer>
+</body>
+</html>
